@@ -132,12 +132,19 @@ footer{background:#0e1630;color:#aab2c5;text-align:center;padding:22px;font-size
 
 <iframe title="Betterland Builders LLP location" src="https://maps.google.com/maps?q=22%2F206%20Dwaraka%2C%20Kuzhimuchiyil%2C%20Nellippathazham%2C%20Kozhikode%2C%20Kerala%20673017&amp;z=15&amp;output=embed" style="border:0;width:260px;height:260px;max-width:100%;border-radius:10px;margin-top:14px;display:block" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
 </div>
-<form onsubmit="event.preventDefault();alert('Thank you! We will contact you soon.');this.reset()">
-<input required placeholder="Your name"><input required type="email" placeholder="Email"><textarea rows="4" required placeholder="Project details"></textarea>
-<button class="btn">Send Enquiry</button>
+<form id="enq">
+<input required name="name" placeholder="Your name"><input required name="phone" type="tel" placeholder="Your phone number"><textarea rows="4" required name="msg" placeholder="Project details"></textarea>
+<button class="btn">Send via WhatsApp</button>
 </form>
 </div></section>
 
 <footer>LLPIN: AAJ-4391 &middot; Designated Partners: Suresh Mooppana Meethal, Aneesh Kumar, Prakasan Kuzhi Muchyil<br>© <script>document.write(new Date().getFullYear())</script> Betterland Builders LLP. All rights reserved.</footer>
+<script>
+document.getElementById('enq').addEventListener('submit',function(e){
+e.preventDefault();var f=this;
+var t='Hello Betterland Builders LLP,\nName: '+f.name.value+'\nPhone: '+f.phone.value+'\nEnquiry: '+f.msg.value;
+window.open('https://wa.me/918043823547?text='+encodeURIComponent(t),'_blank');f.reset();
+});
+</script>
 </body>
 </html>
