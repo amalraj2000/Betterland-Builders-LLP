@@ -177,6 +177,12 @@ form#enq .sendbtn{display:flex;align-items:center;justify-content:center;gap:10p
 form#enq .sendbtn:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(37,211,102,.45)}
 form#enq .sendbtn svg{width:22px;height:22px;fill:#fff}
 .contact>form{background:#fff;border:1px solid rgba(15,27,51,.07);border-radius:20px;padding:26px;box-shadow:0 16px 40px rgba(15,27,51,.08)}
+.mp{margin:44px 0 18px;font-size:1.3rem}
+.mpwrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
+.mpg{background:#fff;border:1px solid rgba(15,27,51,.07);border-radius:16px;padding:22px}
+.mpg h4{color:#b97800;margin-bottom:10px;font-size:.95rem;text-transform:uppercase;letter-spacing:.5px}
+.mpg ul{list-style:none}.mpg li{padding:8px 0 8px 22px;border-top:1px solid #f0f1f5;position:relative;font-size:.95rem;color:#3a4458}
+.mpg li:first-child{border-top:0}.mpg li::before{content:"";position:absolute;left:2px;top:15px;width:8px;height:8px;border-radius:2px;background:var(--accent)}
 </style>
 </head>
 <body>
@@ -296,7 +302,15 @@ form#enq .sendbtn svg{width:22px;height:22px;fill:#fff}
 <div class="card"><h3>Vanam Rakthasakshi Mandapam, Vanasree</h3><p>Construction: RCC, laterite masonry and painting.<br><b>E &#8377;1.3 L</b> &middot; Sep 2025</p></div>
 <div class="card"><h3>Old PG Hostel Kitchen, Govt. Medical College</h3><p>Kitchen renovation works.<br><b>C &#8377;2.32 L</b> &middot; Nov 2026</p></div>
 <div class="card"><h3>Old PG Hostel, Govt. Medical College</h3><p>Painting, interlocking and sheet roofing.<br><b>C &#8377;2.33 L</b> &middot; Nov 2026</p></div>
-</div></div></section>
+</div>
+<h3 class="mp">More Projects Executed</h3>
+<div class="mpwrap">
+<div class="mpg"><h4>Healthcare &amp; Education</h4><ul><li>Nirmala Hospital, Kozhikode</li><li>Nirmala Hospital &ndash; Maternity &amp; MRI works, Kozhikode</li><li>Ramakrishna Mission HSS, Meenchanda</li><li>Ramakrishna Mission building, Meenchanda</li><li>Kuttiyadi Higher Secondary School &ndash; school ground &amp; compound wall</li><li>Library building, Mathottam</li></ul></div>
+<div class="mpg"><h4>Harbour &amp; Fisheries</h4><ul><li>Harbour Regional Office, Kozhikode</li><li>Harbour Regional Office, Malappuram</li><li>Harbour Regional Office, Ponnani</li><li>Ice Plant Building, Puthiyappa</li><li>Harbour pond works, Kannur</li><li>Coastal road works, Vadakara</li><li>Fisheries Department fish booth</li></ul></div>
+<div class="mpg"><h4>Government Offices &amp; Quarters</h4><ul><li>Forest Department Office, Kozhikode</li><li>Forest Department Quarters, Kozhikode</li><li>Satellite Communication office, Kozhikode</li><li>Paddy Welfare Office building, Kozhikode</li><li>Sainik Welfare Office building, Kozhikode</li><li>Kozhikode Corporation road works</li></ul></div>
+<div class="mpg"><h4>Sports &amp; Community</h4><ul><li>Sports Council, Kozhikode &ndash; office &amp; gym</li><li>Open Gym, Kozhikode</li><li>Sports Authority of India &ndash; indoor renovation, Kozhikode</li><li>Yuvajana Sports Club &amp; Library, Cheruvannur</li><li>Badminton court works</li><li>Mini stadium football ground</li></ul></div>
+</div>
+</div></section>
 
 <section id="clients" style="background:#fff"><div class="wrap">
 <h2>Our Clients</h2>
@@ -371,7 +385,7 @@ window.open('https://wa.me/918043823547?text='+encodeURIComponent(t),'_blank');f
 </script>
 <script>
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
-document.querySelectorAll('.card,section h2,.sub,.about>div,.faq details').forEach(function(el,i){el.classList.add('rv');el.style.transitionDelay=(i%4)*80+'ms';io.observe(el)});
+document.querySelectorAll('.card,section h2,.sub,.about>div,.faq details,.mpg').forEach(function(el,i){el.classList.add('rv');el.style.transitionDelay=(i%4)*80+'ms';io.observe(el)});
 document.querySelectorAll('#menu a').forEach(function(a){a.onclick=function(){document.getElementById('menu').classList.remove('open')}});
 document.querySelectorAll('.stats b').forEach(function(b){
 var t=b.textContent,m=t.match(/\d+/);if(!m)return;var n=+m[0],pre=t.slice(0,m.index),post=t.slice(m.index+m[0].length);
