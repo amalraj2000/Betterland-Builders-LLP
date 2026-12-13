@@ -22,16 +22,84 @@ h2{margin:8px 0 10px;font-size:1.6rem}p{color:#c3cce0;margin-bottom:26px}
 .arm{transform-origin:30px 46px;animation:wave 1.2s ease-in-out infinite}
 @keyframes wave{0%,100%{transform:rotate(0)}50%{transform:rotate(-40deg)}}
 .sign{animation:blink 2s infinite}@keyframes blink{50%{opacity:.55}}
+
+/* realistic scene */
+.sc *{transform-box:fill-box}
+.cloud{animation:drift 60s linear infinite}.cloud.b{animation-duration:90s;animation-delay:-30s}
+@keyframes drift{from{transform:translateX(-60px)}to{transform:translateX(520px)}}
+.trolley{animation:trol 14s ease-in-out infinite}
+@keyframes trol{0%,10%{transform:translateX(0)}45%,60%{transform:translateX(-120px)}95%,100%{transform:translateX(0)}}
+.cable{transform-origin:top center;animation:cab 14s ease-in-out infinite}
+@keyframes cab{0%,6%{transform:scaleY(1)}20%,32%{transform:scaleY(2.1)}48%,60%{transform:scaleY(1)}75%,85%{transform:scaleY(1.7)}100%{transform:scaleY(1)}}
+.load{animation:ld 14s ease-in-out infinite,sway 3s ease-in-out infinite;transform-origin:top center}
+@keyframes ld{0%,6%{translate:0 0}20%,32%{translate:0 66px}48%,60%{translate:0 0}75%,85%{translate:0 46px}100%{translate:0 0}}
+@keyframes sway{0%,100%{rotate:-1.5deg}50%{rotate:1.5deg}}
+.jibsway{animation:js 8s ease-in-out infinite;transform-origin:50% 100%}
+@keyframes js{0%,100%{rotate:-.4deg}50%{rotate:.4deg}}
+.fl2{opacity:0;animation:rise 16s ease-out infinite}
+.fl2.f2{animation-delay:3s}.fl2.f3{animation-delay:6s}.fl2.f4{animation-delay:9s}
+@keyframes rise{0%{opacity:0;translate:0 14px}8%,86%{opacity:1;translate:0 0}95%,100%{opacity:0;translate:0 0}}
+.hammer{transform-origin:100% 100%;animation:hm .6s ease-in infinite}
+@keyframes hm{0%,100%{rotate:-50deg}45%{rotate:25deg}}
+.wbody{animation:wb .6s ease-in infinite;transform-origin:50% 100%}
+@keyframes wb{0%,100%{rotate:0deg}45%{rotate:3deg}}
+.spark{animation:sp .6s ease-in infinite;opacity:0}
+@keyframes sp{40%{opacity:0}48%{opacity:1}70%,100%{opacity:0}}
+.beacon{animation:bk 1.2s steps(2) infinite}@keyframes bk{50%{opacity:.15}}
+
+.scene{width:min(520px,95%)}
 </style></head><body>
-<div class="scene"><svg viewBox="0 0 400 260">
-<rect x="60" y="30" width="12" height="220" fill="#ffb400"/>
-<g stroke="#ffb400" stroke-width="3"><path d="M60 250L72 220L60 190L72 160L60 130L72 100L60 70L72 42M72 250L60 220L72 190L60 160L72 130L60 100L72 70L60 42"/></g>
-<rect x="20" y="22" width="270" height="12" fill="#ffb400"/><path d="M60 22L66 0L72 22" fill="none" stroke="#ffb400" stroke-width="3"/>
-<rect x="30" y="34" width="26" height="22" fill="#8a94a8"/>
-<g class="hook"><line x1="150" y1="34" x2="150" y2="100" stroke="#cfd6e4" stroke-width="2"/>
-<g class="lift"><line x1="150" y1="100" x2="150" y2="120" stroke="#cfd6e4" stroke-width="2"/><rect x="108" y="120" width="84" height="30" rx="3" fill="#ff7a00"/><text x="150" y="141" text-anchor="middle" font-family="Arial" font-weight="900" font-size="18" fill="#fff">404</text></g></g>
-<g transform="translate(250 150) scale(1.0)"><path d="M16 24Q30 4 44 24Z" fill="#ffb400"/><rect x="12" y="23" width="36" height="5" rx="2" fill="#ff7a00"/><circle cx="30" cy="34" r="9" fill="#f1c9a5"/><rect x="18" y="44" width="24" height="30" rx="5" fill="#ff7a00"/><rect x="18" y="56" width="24" height="4" fill="#ffd36b"/><g class="arm"><rect x="38" y="44" width="8" height="24" rx="4" fill="#ff7a00"/><circle cx="42" cy="70" r="4" fill="#f1c9a5"/></g><rect x="8" y="46" width="8" height="26" rx="4" fill="#ff7a00"/><rect x="19" y="74" width="9" height="24" fill="#26407a"/><rect x="32" y="74" width="9" height="24" fill="#26407a"/><rect x="17" y="96" width="12" height="4" fill="#222"/><rect x="31" y="96" width="12" height="4" fill="#222"/></g>
-<g class="sign"><rect x="320" y="170" width="6" height="80" fill="#8a94a8"/><rect x="290" y="150" width="70" height="30" fill="#ffb400"/><text x="325" y="170" text-anchor="middle" font-family="Arial" font-weight="800" font-size="10" fill="#0f1b33">UNDER WORK</text></g>
-<rect x="0" y="248" width="400" height="12" fill="#0b1428"/></svg></div>
+<div class="scene"><svg class="sc" viewBox="0 0 480 330" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="yl" x1="0" x2="1"><stop offset="0" stop-color="#e29a00"/><stop offset=".5" stop-color="#ffc933"/><stop offset="1" stop-color="#d98f00"/></linearGradient>
+<linearGradient id="cw" x1="0" x2="1"><stop offset="0" stop-color="#6b7385"/><stop offset=".5" stop-color="#9aa3b5"/><stop offset="1" stop-color="#6b7385"/></linearGradient>
+<linearGradient id="gr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b3a5c"/><stop offset="1" stop-color="#101a33"/></linearGradient>
+</defs>
+<g class="cloud" opacity=".18" fill="#fff"><ellipse cx="40" cy="40" rx="34" ry="10"/><ellipse cx="62" cy="34" rx="22" ry="10"/></g>
+<g class="cloud b" opacity=".12" fill="#fff"><ellipse cx="0" cy="84" rx="40" ry="10"/><ellipse cx="26" cy="77" rx="24" ry="10"/></g>
+<g class="beacon"><rect x="360" y="226" width="12" height="12" rx="6" fill="#ff3b30"/></g>
+<rect x="364" y="236" width="4" height="74" fill="#8a94a8"/><rect x="320" y="196" width="104" height="44" rx="4" fill="#ffb400" stroke="#0f1b33" stroke-width="2"/>
+<path d="M320 208h104M320 218h104" stroke="#0f1b33" stroke-width="0"/><text x="372" y="214" text-anchor="middle" font-family="Arial" font-weight="900" font-size="12" fill="#0f1b33">SITE UNDER</text><text x="372" y="230" text-anchor="middle" font-family="Arial" font-weight="900" font-size="12" fill="#0f1b33">CONSTRUCTION</text>
+<!-- mast -->
+<g>
+<rect x="108" y="86" width="5" height="224" fill="url(#yl)"/><rect x="140" y="86" width="5" height="224" fill="url(#yl)"/>
+<path d="M113 86L140 110L113 134L140 158L113 182L140 206L113 230L140 254L113 278L140 302M140 86L113 110L140 134L113 158L140 182L113 206L140 230L113 254L140 278L113 302" stroke="#ffc933" stroke-width="2" fill="none"/>
+<g stroke="#e29a00" stroke-width="2"><path d="M113 110h27M113 158h27M113 206h27M113 254h27"/></g>
+<rect x="104" y="296" width="45" height="14" fill="#6b7385"/>
+</g>
+<g class="jibsway">
+<!-- slewing + cab -->
+<rect x="104" y="74" width="45" height="14" fill="#c98200"/>
+<rect x="92" y="52" width="30" height="24" rx="3" fill="#ffb400"/><rect x="96" y="56" width="14" height="14" fill="#9bd0ff" opacity=".85"/>
+<!-- tower top & ties -->
+<path d="M126 74L126 30L130 30L130 74Z" fill="url(#yl)"/>
+<path d="M128 30L40 64M128 30L400 62" stroke="#cfd6e4" stroke-width="1.5"/>
+<!-- jib -->
+<path d="M30 70L420 70" stroke="url(#yl)" stroke-width="8"/>
+<path d="M30 62L420 62" stroke="#e29a00" stroke-width="3"/>
+<path d="M30 62L56 70L82 62L108 70L134 62L160 70L186 62L212 70L238 62L264 70L290 62L316 70L342 62L368 70L394 62L420 70" stroke="#ffc933" stroke-width="1.8" fill="none"/>
+<!-- counter jib weights -->
+<rect x="24" y="72" width="26" height="30" fill="url(#cw)"/><rect x="52" y="72" width="26" height="30" fill="url(#cw)"/>
+<g class="trolley"><rect x="388" y="70" width="22" height="9" fill="#333"/>
+<g class="cable"><rect x="398" y="79" width="1.6" height="60" fill="#d7dbe6"/></g>
+<g class="load" style="transform-origin:399px 139px"><g transform="translate(399 139)"><rect x="-6" y="0" width="12" height="12" rx="2" fill="#333"/><g><rect x="-40" y="14" width="80" height="34" rx="3" fill="#ffb400" stroke="#0f1b33" stroke-width="2"/><text x="0" y="39" text-anchor="middle" font-family="Arial" font-weight="900" font-size="22" fill="#0f1b33">404</text></g></g></g>
+</g>
+</g>
+<!-- ground -->
+<rect x="0" y="310" width="480" height="20" fill="url(#gr)"/>
+<g fill="#ff7a00"><path d="M180 310l8-22 8 22z"/><path d="M200 310l8-22 8 22z"/></g><g fill="#fff"><rect x="184" y="298" width="8" height="3"/><rect x="204" y="298" width="8" height="3"/></g>
+<!-- worker -->
+<g transform="translate(220 232)">
+<rect x="26" y="78" width="46" height="8" fill="#3a2a1a"/>
+<g class="wbody">
+<rect x="10" y="40" width="10" height="38" fill="#26407a"/><rect x="24" y="40" width="10" height="38" fill="#1d3263"/>
+<rect x="8" y="74" width="14" height="5" rx="2" fill="#1a1a1a"/><rect x="22" y="74" width="14" height="5" rx="2" fill="#1a1a1a"/>
+<rect x="6" y="14" width="32" height="30" rx="6" fill="#ff7a00"/><rect x="6" y="28" width="32" height="4" fill="#ffd36b"/>
+<circle cx="22" cy="8" r="9" fill="#e8b98f"/><path d="M11 6Q22 -10 33 6Z" fill="#ffc933"/><rect x="9" y="5" width="26" height="4" rx="2" fill="#ffb400"/>
+<g class="hammer"><rect x="32" y="22" width="22" height="7" rx="3" fill="#ff7a00"/><rect x="50" y="-8" width="5" height="34" fill="#8a5a2b" transform="translate(0 0)"/><rect x="43" y="-12" width="19" height="9" rx="1" fill="#6b7385"/></g>
+</g>
+<g class="spark" fill="#ffd36b"><circle cx="60" cy="76" r="2"/><circle cx="66" cy="72" r="1.5"/><circle cx="56" cy="70" r="1.5"/></g>
+</g>
+</svg></div>
 <div class="c"><h1>404</h1><h2>This page is under construction</h2><p>The page you are looking for doesn't exist or has been moved. Our crew is working on it &mdash; head back to the site.</p><a class="btn" href="/">Back to Home</a></div>
 </body></html>

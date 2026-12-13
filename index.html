@@ -122,6 +122,32 @@ h2::after{width:64px;background:linear-gradient(90deg,var(--accent),#ff7a00);bor
 .arm{transform-origin:30px 46px;animation:wave 1.4s ease-in-out infinite}
 @keyframes wave{0%,100%{transform:rotate(0)}50%{transform:rotate(-35deg)}}
 @media(max-width:760px){.scene{width:80%;opacity:.35;right:-10%}.worker{width:52px}.hero{padding:80px 0 90px}}
+
+/* realistic scene */
+.sc *{transform-box:fill-box}
+.cloud{animation:drift 60s linear infinite}.cloud.b{animation-duration:90s;animation-delay:-30s}
+@keyframes drift{from{transform:translateX(-60px)}to{transform:translateX(520px)}}
+.trolley{animation:trol 14s ease-in-out infinite}
+@keyframes trol{0%,10%{transform:translateX(0)}45%,60%{transform:translateX(-120px)}95%,100%{transform:translateX(0)}}
+.cable{transform-origin:top center;animation:cab 14s ease-in-out infinite}
+@keyframes cab{0%,6%{transform:scaleY(1)}20%,32%{transform:scaleY(2.1)}48%,60%{transform:scaleY(1)}75%,85%{transform:scaleY(1.7)}100%{transform:scaleY(1)}}
+.load{animation:ld 14s ease-in-out infinite,sway 3s ease-in-out infinite;transform-origin:top center}
+@keyframes ld{0%,6%{translate:0 0}20%,32%{translate:0 66px}48%,60%{translate:0 0}75%,85%{translate:0 46px}100%{translate:0 0}}
+@keyframes sway{0%,100%{rotate:-1.5deg}50%{rotate:1.5deg}}
+.jibsway{animation:js 8s ease-in-out infinite;transform-origin:50% 100%}
+@keyframes js{0%,100%{rotate:-.4deg}50%{rotate:.4deg}}
+.fl2{opacity:0;animation:rise 16s ease-out infinite}
+.fl2.f2{animation-delay:3s}.fl2.f3{animation-delay:6s}.fl2.f4{animation-delay:9s}
+@keyframes rise{0%{opacity:0;translate:0 14px}8%,86%{opacity:1;translate:0 0}95%,100%{opacity:0;translate:0 0}}
+.hammer{transform-origin:100% 100%;animation:hm .6s ease-in infinite}
+@keyframes hm{0%,100%{rotate:-50deg}45%{rotate:25deg}}
+.wbody{animation:wb .6s ease-in infinite;transform-origin:50% 100%}
+@keyframes wb{0%,100%{rotate:0deg}45%{rotate:3deg}}
+.spark{animation:sp .6s ease-in infinite;opacity:0}
+@keyframes sp{40%{opacity:0}48%{opacity:1}70%,100%{opacity:0}}
+.beacon{animation:bk 1.2s steps(2) infinite}@keyframes bk{50%{opacity:.15}}
+
+.scene{width:min(560px,56%)}
 </style>
 </head>
 <body>
@@ -131,17 +157,64 @@ h2::after{width:64px;background:linear-gradient(90deg,var(--accent),#ff7a00);bor
 <ul id="menu"><li><a href="#about">About</a></li><li><a href="#services">Services</a></li><li><a href="#projects">Projects</a></li><li><a href="#clients">Clients</a></li><li><a href="#why">Why Us</a></li><li><a href="#faq">FAQ</a></li><li><a href="#contact">Contact</a></li></ul>
 </nav></div></header>
 
-<div class="hero" id="top"><div class="scene" aria-hidden="true"><svg viewBox="0 0 400 320">
-<g class="fl-wrap"><rect class="fl" x="250" y="250" width="110" height="60" fill="#2c4a86"/><rect class="fl" x="250" y="190" width="110" height="60" fill="#365a9f"/><rect class="fl" x="250" y="130" width="110" height="60" fill="#406cb8" opacity=".9"/>
-<g fill="#ffd36b" opacity=".8"><rect x="262" y="268" width="14" height="16"/><rect x="288" y="268" width="14" height="16"/><rect x="314" y="268" width="14" height="16"/><rect x="262" y="208" width="14" height="16"/><rect x="288" y="208" width="14" height="16"/><rect x="314" y="208" width="14" height="16"/></g></g>
-<rect x="60" y="62" width="12" height="248" fill="#ffb400"/>
-<g stroke="#ffb400" stroke-width="3"><path d="M60 310L72 280L60 250L72 220L60 190L72 160L60 130L72 100L60 70M72 310L60 280L72 250L60 220L72 190L60 160L72 130L60 100L72 70"/></g>
-<rect x="20" y="52" width="270" height="12" fill="#ffb400"/>
-<path d="M60 52L66 22L72 52" fill="none" stroke="#ffb400" stroke-width="3"/>
-<rect x="30" y="64" width="26" height="22" fill="#8a94a8"/>
-<g class="hook"><line x1="150" y1="64" x2="150" y2="150" stroke="#cfd6e4" stroke-width="2"/>
-<g class="lift"><line x1="150" y1="150" x2="150" y2="170" stroke="#cfd6e4" stroke-width="2"/><rect x="128" y="170" width="44" height="18" fill="#ff7a00"/><rect x="128" y="170" width="44" height="5" fill="#ffd36b"/></g></g>
-<rect x="0" y="308" width="400" height="12" fill="#0b1428"/></svg></div>
+<div class="hero" id="top"><div class="scene" aria-hidden="true"><svg class="sc" viewBox="0 0 480 330" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="yl" x1="0" x2="1"><stop offset="0" stop-color="#e29a00"/><stop offset=".5" stop-color="#ffc933"/><stop offset="1" stop-color="#d98f00"/></linearGradient>
+<linearGradient id="cw" x1="0" x2="1"><stop offset="0" stop-color="#6b7385"/><stop offset=".5" stop-color="#9aa3b5"/><stop offset="1" stop-color="#6b7385"/></linearGradient>
+<linearGradient id="gr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b3a5c"/><stop offset="1" stop-color="#101a33"/></linearGradient>
+</defs>
+<g class="cloud" opacity=".18" fill="#fff"><ellipse cx="40" cy="40" rx="34" ry="10"/><ellipse cx="62" cy="34" rx="22" ry="10"/></g>
+<g class="cloud b" opacity=".12" fill="#fff"><ellipse cx="0" cy="84" rx="40" ry="10"/><ellipse cx="26" cy="77" rx="24" ry="10"/></g>
+<g class="fl2 f1"><rect x="318" y="262" width="120" height="8" fill="#9aa3b5"/>
+<rect x="322" y="270" width="6" height="40" fill="#7d879b"/><rect x="376" y="270" width="6" height="40" fill="#7d879b"/><rect x="430" y="270" width="6" height="40" fill="#7d879b"/>
+<rect x="328" y="282" width="46" height="28" fill="#5a86c9" opacity=".35"/><rect x="384" y="282" width="44" height="28" fill="#5a86c9" opacity=".35"/></g><g class="fl2 f2"><rect x="318" y="214" width="120" height="8" fill="#9aa3b5"/>
+<rect x="322" y="222" width="6" height="40" fill="#7d879b"/><rect x="376" y="222" width="6" height="40" fill="#7d879b"/><rect x="430" y="222" width="6" height="40" fill="#7d879b"/>
+<rect x="328" y="234" width="46" height="28" fill="#5a86c9" opacity=".35"/><rect x="384" y="234" width="44" height="28" fill="#5a86c9" opacity=".35"/></g><g class="fl2 f3"><rect x="318" y="166" width="120" height="8" fill="#9aa3b5"/>
+<rect x="322" y="174" width="6" height="40" fill="#7d879b"/><rect x="376" y="174" width="6" height="40" fill="#7d879b"/><rect x="430" y="174" width="6" height="40" fill="#7d879b"/>
+<rect x="328" y="186" width="46" height="28" fill="#5a86c9" opacity=".35"/><rect x="384" y="186" width="44" height="28" fill="#5a86c9" opacity=".35"/></g><g class="fl2 f4"><rect x="318" y="118" width="120" height="8" fill="#9aa3b5"/>
+<rect x="322" y="126" width="6" height="40" fill="#7d879b"/><rect x="376" y="126" width="6" height="40" fill="#7d879b"/><rect x="430" y="126" width="6" height="40" fill="#7d879b"/>
+<rect x="328" y="138" width="46" height="28" fill="#5a86c9" opacity=".35"/><rect x="384" y="138" width="44" height="28" fill="#5a86c9" opacity=".35"/></g><g stroke="#ffb400" stroke-width="1.5" opacity=".7"><path d="M318 110v10M438 110v10M318 112h120"/></g>
+<!-- mast -->
+<g>
+<rect x="108" y="86" width="5" height="224" fill="url(#yl)"/><rect x="140" y="86" width="5" height="224" fill="url(#yl)"/>
+<path d="M113 86L140 110L113 134L140 158L113 182L140 206L113 230L140 254L113 278L140 302M140 86L113 110L140 134L113 158L140 182L113 206L140 230L113 254L140 278L113 302" stroke="#ffc933" stroke-width="2" fill="none"/>
+<g stroke="#e29a00" stroke-width="2"><path d="M113 110h27M113 158h27M113 206h27M113 254h27"/></g>
+<rect x="104" y="296" width="45" height="14" fill="#6b7385"/>
+</g>
+<g class="jibsway">
+<!-- slewing + cab -->
+<rect x="104" y="74" width="45" height="14" fill="#c98200"/>
+<rect x="92" y="52" width="30" height="24" rx="3" fill="#ffb400"/><rect x="96" y="56" width="14" height="14" fill="#9bd0ff" opacity=".85"/>
+<!-- tower top & ties -->
+<path d="M126 74L126 30L130 30L130 74Z" fill="url(#yl)"/>
+<path d="M128 30L40 64M128 30L400 62" stroke="#cfd6e4" stroke-width="1.5"/>
+<!-- jib -->
+<path d="M30 70L420 70" stroke="url(#yl)" stroke-width="8"/>
+<path d="M30 62L420 62" stroke="#e29a00" stroke-width="3"/>
+<path d="M30 62L56 70L82 62L108 70L134 62L160 70L186 62L212 70L238 62L264 70L290 62L316 70L342 62L368 70L394 62L420 70" stroke="#ffc933" stroke-width="1.8" fill="none"/>
+<!-- counter jib weights -->
+<rect x="24" y="72" width="26" height="30" fill="url(#cw)"/><rect x="52" y="72" width="26" height="30" fill="url(#cw)"/>
+<g class="trolley"><rect x="388" y="70" width="22" height="9" fill="#333"/>
+<g class="cable"><rect x="398" y="79" width="1.6" height="60" fill="#d7dbe6"/></g>
+<g class="load" style="transform-origin:399px 139px"><g transform="translate(399 139)"><rect x="-6" y="0" width="12" height="12" rx="2" fill="#333"/><g><rect x="-44" y="12" width="88" height="9" fill="#c0463a"/><rect x="-44" y="21" width="88" height="9" fill="#d65a4a"/><rect x="-44" y="30" width="88" height="9" fill="#c0463a"/></g></g></g>
+</g>
+</g>
+<!-- ground -->
+<rect x="0" y="310" width="480" height="20" fill="url(#gr)"/>
+<g fill="#ff7a00"><path d="M180 310l8-22 8 22z"/><path d="M200 310l8-22 8 22z"/></g><g fill="#fff"><rect x="184" y="298" width="8" height="3"/><rect x="204" y="298" width="8" height="3"/></g>
+<!-- worker -->
+<g transform="translate(220 232)">
+<rect x="26" y="78" width="46" height="8" fill="#3a2a1a"/>
+<g class="wbody">
+<rect x="10" y="40" width="10" height="38" fill="#26407a"/><rect x="24" y="40" width="10" height="38" fill="#1d3263"/>
+<rect x="8" y="74" width="14" height="5" rx="2" fill="#1a1a1a"/><rect x="22" y="74" width="14" height="5" rx="2" fill="#1a1a1a"/>
+<rect x="6" y="14" width="32" height="30" rx="6" fill="#ff7a00"/><rect x="6" y="28" width="32" height="4" fill="#ffd36b"/>
+<circle cx="22" cy="8" r="9" fill="#e8b98f"/><path d="M11 6Q22 -10 33 6Z" fill="#ffc933"/><rect x="9" y="5" width="26" height="4" rx="2" fill="#ffb400"/>
+<g class="hammer"><rect x="32" y="22" width="22" height="7" rx="3" fill="#ff7a00"/><rect x="50" y="-8" width="5" height="34" fill="#8a5a2b" transform="translate(0 0)"/><rect x="43" y="-12" width="19" height="9" rx="1" fill="#6b7385"/></g>
+</g>
+<g class="spark" fill="#ffd36b"><circle cx="60" cy="76" r="2"/><circle cx="66" cy="72" r="1.5"/><circle cx="56" cy="70" r="1.5"/></g>
+</g>
+</svg></div>
 <div class="wrap">
 <h1>Trusted building &amp; renovation contractors in Kerala.</h1>
 <p>Active since 2017, Betterland Builders LLP delivers government building construction, renovation and maintenance works across Kozhikode &mdash; including medical colleges, hospitals, hostels and village offices.</p>
