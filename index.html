@@ -148,6 +148,35 @@ h2::after{width:64px;background:linear-gradient(90deg,var(--accent),#ff7a00);bor
 .beacon{animation:bk 1.2s steps(2) infinite}@keyframes bk{50%{opacity:.15}}
 
 .scene{width:min(560px,56%)}
+
+/* scroll-built tower */
+.tower{position:fixed;right:14px;top:50%;transform:translateY(-50%);width:84px;height:46vh;max-height:380px;z-index:18;pointer-events:none}
+.tower{opacity:0;transition:opacity .4s}.tower.show{opacity:1}
+.tower .gnd{position:absolute;left:-6px;right:-6px;bottom:0;height:6px;border-radius:3px;background:#0f1b33}
+.tower .flr{position:absolute;left:8px;right:8px;height:9.2%;background:linear-gradient(#9aa3b5,#7d879b);border-radius:2px;opacity:0;transform:translateY(-26px) scaleX(.6);transition:opacity .45s,transform .55s cubic-bezier(.2,.9,.3,1.3);box-shadow:0 2px 6px rgba(0,0,0,.25)}
+.tower .flr::before{content:"";position:absolute;inset:3px 4px;background:repeating-linear-gradient(90deg,#5a86c9 0 9px,transparent 9px 14px);opacity:.75;border-radius:1px}
+.tower .flr.on{opacity:1;transform:none}
+.tower .cr{position:absolute;left:0;width:100%;transition:bottom .55s cubic-bezier(.2,.9,.3,1.2)}
+.tower .cr svg{width:100%;display:block;overflow:visible}
+.tower .pct{position:absolute;left:50%;bottom:-26px;transform:translateX(-50%);font:700 .72rem system-ui;color:#fff;background:#0f1b33;padding:3px 9px;border-radius:99px;white-space:nowrap}
+.tower .hk{transform-origin:62px 12px;animation:swing 2.6s ease-in-out infinite}
+.progress{position:fixed;left:0;top:0;height:4px;width:0;background:linear-gradient(90deg,#ffb400,#ff7a00);z-index:50;transition:width .1s}
+@media(max-width:760px){.tower{right:6px;width:54px;height:30vh;top:42%}.tower .pct{display:none}}
+/* modern form */
+form#enq{gap:16px}
+.fld{position:relative}
+.fld svg{position:absolute;left:16px;top:17px;width:20px;height:20px;fill:none;stroke:#8a94a8;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:stroke .2s}
+.fld input,.fld textarea{width:100%;padding:18px 16px 18px 48px;border:1.5px solid #e1e5ee;border-radius:14px;background:#f8f9fc;font:inherit;color:var(--ink);outline:0;transition:border-color .2s,box-shadow .2s,background .2s}
+.fld textarea{min-height:130px;resize:vertical}
+.fld label{position:absolute;left:48px;top:18px;color:#8a94a8;pointer-events:none;transition:all .2s;background:transparent}
+.fld input:focus,.fld textarea:focus{border-color:var(--accent);background:#fff;box-shadow:0 0 0 4px rgba(255,180,0,.18)}
+.fld input:focus~svg,.fld textarea:focus~svg{stroke:#e29a00}
+.fld input:focus~label,.fld input:not(:placeholder-shown)~label,.fld textarea:focus~label,.fld textarea:not(:placeholder-shown)~label{top:-9px;left:40px;font-size:.74rem;font-weight:700;color:#b97800;background:#fff;padding:0 8px;border-radius:6px}
+.fld input:not(:placeholder-shown):valid{border-color:#34c27a}
+form#enq .sendbtn{display:flex;align-items:center;justify-content:center;gap:10px;background:linear-gradient(135deg,#25d366,#128c4a);color:#fff;font-weight:700;padding:16px;border-radius:14px;font-size:1.02rem;box-shadow:0 10px 24px rgba(37,211,102,.35);transition:transform .2s,box-shadow .2s}
+form#enq .sendbtn:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(37,211,102,.45)}
+form#enq .sendbtn svg{width:22px;height:22px;fill:#fff}
+.contact>form{background:#fff;border:1px solid rgba(15,27,51,.07);border-radius:20px;padding:26px;box-shadow:0 16px 40px rgba(15,27,51,.08)}
 </style>
 </head>
 <body>
@@ -311,8 +340,10 @@ h2::after{width:64px;background:linear-gradient(90deg,var(--accent),#ff7a00);bor
 <iframe title="Betterland Builders LLP location" src="https://maps.google.com/maps?q=22%2F206%20Dwaraka%2C%20Kuzhimuchiyil%2C%20Nellippathazham%2C%20Kozhikode%2C%20Kerala%20673017&amp;z=15&amp;output=embed" style="border:0;width:260px;height:260px;max-width:100%;border-radius:10px;margin-top:14px;display:block" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
 </div>
 <form id="enq">
-<input required name="name" placeholder="Your name"><input required name="phone" type="tel" placeholder="Your phone number"><textarea rows="4" required name="msg" placeholder="Project details"></textarea>
-<button class="btn">Send via WhatsApp</button>
+<div class="fld"><input required name="name" id="f1" placeholder=" " autocomplete="name"><label for="f1">Your name</label><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></div>
+<div class="fld"><input required name="phone" id="f2" type="tel" pattern="[0-9+ \-]{8,}" placeholder=" " autocomplete="tel"><label for="f2">Phone number</label><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></div>
+<div class="fld"><textarea required name="msg" id="f3" placeholder=" "></textarea><label for="f3">Tell us about your project</label><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg></div>
+<button class="sendbtn"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg>Send via WhatsApp</button>
 </form>
 </div></section>
 
@@ -324,6 +355,9 @@ h2::after{width:64px;background:linear-gradient(90deg,var(--accent),#ff7a00);bor
 <rect x="8" y="46" width="8" height="26" rx="4" fill="#ff7a00"/>
 <rect x="19" y="74" width="9" height="24" fill="#26407a"/><rect x="32" y="74" width="9" height="24" fill="#26407a"/>
 <rect x="17" y="96" width="12" height="4" fill="#222"/><rect x="31" y="96" width="12" height="4" fill="#222"/></svg></div>
+<div class="progress" id="prog"></div>
+<div class="tower" aria-hidden="true"><div class="gnd"></div><div class="flr" style="bottom:calc(0*9.6% + 6px)"></div><div class="flr" style="bottom:calc(1*9.6% + 6px)"></div><div class="flr" style="bottom:calc(2*9.6% + 6px)"></div><div class="flr" style="bottom:calc(3*9.6% + 6px)"></div><div class="flr" style="bottom:calc(4*9.6% + 6px)"></div><div class="flr" style="bottom:calc(5*9.6% + 6px)"></div><div class="flr" style="bottom:calc(6*9.6% + 6px)"></div><div class="flr" style="bottom:calc(7*9.6% + 6px)"></div><div class="flr" style="bottom:calc(8*9.6% + 6px)"></div><div class="flr" style="bottom:calc(9*9.6% + 6px)"></div>
+<div class="cr" id="cr" style="bottom:6px"><svg viewBox="0 0 84 70"><rect x="38" y="20" width="4" height="50" fill="#ffb400"/><path d="M38 70L42 55L38 40L42 25M42 70L38 55L42 40L38 25" stroke="#ffc933" stroke-width="1.5" fill="none"/><rect x="6" y="14" width="76" height="5" fill="#ffb400"/><rect x="2" y="19" width="12" height="10" fill="#6b7385"/><path d="M40 4L40 14M40 4L10 14M40 4L80 14" stroke="#cfd6e4" stroke-width="1"/><g class="hk"><line x1="62" y1="19" x2="62" y2="38" stroke="#cfd6e4" stroke-width="1.2"/><rect x="55" y="38" width="14" height="6" fill="#ff7a00"/></g></svg><div class="pct" id="pct">0% built</div></div></div>
 <div class="fab">
 <a class="call" href="tel:+918043823547" aria-label="Call us"><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25c1.1.37 2.3.57 3.6.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.58a1 1 0 0 1-.25 1z"/></svg></a>
 <a class="wa" href="https://wa.me/918043823547?text=Hello%20Betterland%20Builders%20LLP" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.8 14.2c-.25.7-1.4 1.3-1.95 1.35-.5.05-1.1.07-1.8-.12a14 14 0 0 1-5.8-4.9c-.7-.9-1.2-2-1.2-3 0-1 .5-1.5.7-1.7.2-.2.4-.25.55-.25h.4c.13 0 .3 0 .45.35l.65 1.5c.05.12.08.25 0 .4l-.25.4-.35.4c-.1.12-.2.25-.1.45.45.8 1.1 1.5 1.9 2 .3.2.6.4 1 .6.2.1.35.07.48-.07l.7-.85c.15-.2.3-.15.5-.08l1.5.7c.2.1.35.15.4.25.05.1.05.55-.2 1.2z"/></svg></a>
@@ -344,6 +378,20 @@ var t=b.textContent,m=t.match(/\d+/);if(!m)return;var n=+m[0],pre=t.slice(0,m.in
 if(n===2017)return;
 new IntersectionObserver(function(x,o){if(!x[0].isIntersecting)return;o.disconnect();var st=null;
 function f(ts){st=st||ts;var p=Math.min((ts-st)/1400,1);b.innerHTML=pre+Math.floor(n*p)+post;if(p<1)requestAnimationFrame(f)}requestAnimationFrame(f)}).observe(b)});
+</script>
+<script>
+(function(){
+var fl=document.querySelectorAll('.tower .flr'),cr=document.getElementById('cr'),pc=document.getElementById('pct'),pg=document.getElementById('prog');
+function up(){
+var h=document.documentElement,max=h.scrollHeight-h.clientHeight,p=max>0?Math.min(1,Math.max(0,h.scrollTop/max)):0;
+pg.style.width=(p*100)+'%';document.querySelector('.tower').classList.toggle('show',p>.04);
+var n=Math.round(p*10);
+fl.forEach(function(f,i){f.classList.toggle('on',i<n)});
+cr.style.bottom='calc('+(n*9.6)+'% + 6px)';
+pc.textContent=(p>=.99?'Completed!':Math.round(p*100)+'% built');
+}
+addEventListener('scroll',up,{passive:true});addEventListener('resize',up);up();
+})();
 </script>
 </body>
 </html>
