@@ -40,18 +40,52 @@ input,textarea{width:100%;padding:12px;border:1px solid #d6d6d0;border-radius:6p
 button{border:0;cursor:pointer;font:inherit}
 .contact{display:grid;grid-template-columns:1fr 1fr;gap:40px}
 footer{background:#0e1630;color:#aab2c5;text-align:center;padding:22px;font-size:.9rem}
-@media(max-width:760px){.about,.contact{grid-template-columns:1fr}nav ul{display:none}}
+@media(max-width:760px){.about,.contact{grid-template-columns:1fr}}
 .fab{position:fixed;right:18px;bottom:18px;display:flex;flex-direction:column;gap:12px;z-index:20}
 .fab a{width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(0,0,0,.3);transition:transform .2s}
 .fab a:hover{transform:scale(1.1)}
 .fab svg{width:30px;height:30px;fill:#fff}
 .fab .wa{background:#25d366}.fab .call{background:var(--ink)}
+
+/* animations */
+.rv{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}
+.rv.in{opacity:1;transform:none}
+.card{transition:transform .25s,box-shadow .25s,border-color .25s}
+.card:hover{transform:translateY(-6px);box-shadow:0 12px 28px rgba(20,33,61,.14);border-color:var(--accent)}
+.hero h1,.hero p,.hero .btn{animation:up .9s ease both}
+.hero p{animation-delay:.2s}.hero .btn{animation-delay:.4s}
+@keyframes up{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+.hero{background-size:auto,60px 60px;animation:bg 20s linear infinite}
+@keyframes bg{to{background-position:0 0,120px 0}}
+.btn{transition:transform .2s,box-shadow .2s}.btn:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(244,163,0,.5)}
+.fab .wa{animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(37,211,102,.6)}70%{box-shadow:0 0 0 16px rgba(37,211,102,0)}100%{box-shadow:0 0 0 0 rgba(37,211,102,0)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+/* mobile menu */
+.burger{display:none;background:none;border:0;font-size:1.8rem;color:var(--ink);cursor:pointer;padding:6px}
+@media(max-width:760px){
+.burger{display:block}
+nav ul{display:flex;position:absolute;top:64px;left:0;right:0;background:#fff;flex-direction:column;gap:0;border-bottom:1px solid #e7e7e2;max-height:0;overflow:hidden;transition:max-height .35s}
+nav ul.open{max-height:420px}
+nav ul a{display:block;padding:14px 20px;border-top:1px solid #f0f0ea}
+section{padding:48px 0}
+.hero{padding:70px 0 60px}
+.hero .btn{display:block;text-align:center}
+h2{font-size:1.6rem}
+.stats .grid{grid-template-columns:1fr 1fr;gap:24px 10px}
+.fab a{width:50px;height:50px}
+.fab{right:12px;bottom:12px}
+.contact iframe{width:100%!important;height:240px!important}
+input,textarea{font-size:16px}
+footer{padding-bottom:90px}
+}
 </style>
 </head>
 <body>
 <header><div class="wrap"><nav>
 <a class="logo" href="#top">Betterland<span>Builders</span> LLP</a>
-<ul><li><a href="#about">About</a></li><li><a href="#services">Services</a></li><li><a href="#projects">Projects</a></li><li><a href="#clients">Clients</a></li><li><a href="#why">Why Us</a></li><li><a href="#contact">Contact</a></li></ul>
+<button class="burger" aria-label="Menu" onclick="document.getElementById('menu').classList.toggle('open')">&#9776;</button>
+<ul id="menu"><li><a href="#about">About</a></li><li><a href="#services">Services</a></li><li><a href="#projects">Projects</a></li><li><a href="#clients">Clients</a></li><li><a href="#why">Why Us</a></li><li><a href="#contact">Contact</a></li></ul>
 </nav></div></header>
 
 <div class="hero" id="top"><div class="wrap">
@@ -155,6 +189,16 @@ e.preventDefault();var f=this;
 var t='Hello Betterland Builders LLP,\nName: '+f.name.value+'\nPhone: '+f.phone.value+'\nEnquiry: '+f.msg.value;
 window.open('https://wa.me/918043823547?text='+encodeURIComponent(t),'_blank');f.reset();
 });
+</script>
+<script>
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+document.querySelectorAll('.card,section h2,.sub,.about>div').forEach(function(el,i){el.classList.add('rv');el.style.transitionDelay=(i%4)*80+'ms';io.observe(el)});
+document.querySelectorAll('#menu a').forEach(function(a){a.onclick=function(){document.getElementById('menu').classList.remove('open')}});
+document.querySelectorAll('.stats b').forEach(function(b){
+var t=b.textContent,m=t.match(/\d+/);if(!m)return;var n=+m[0],pre=t.slice(0,m.index),post=t.slice(m.index+m[0].length);
+if(n===2017)return;
+new IntersectionObserver(function(x,o){if(!x[0].isIntersecting)return;o.disconnect();var st=null;
+function f(ts){st=st||ts;var p=Math.min((ts-st)/1400,1);b.innerHTML=pre+Math.floor(n*p)+post;if(p<1)requestAnimationFrame(f)}requestAnimationFrame(f)}).observe(b)});
 </script>
 </body>
 </html>
